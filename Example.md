@@ -1,6 +1,6 @@
 _Note: These examples use the_ [_LOVE2D framework_](https://love2d.org/)_, but they should work for any Lua-based program._
 
-### Setup:
+## Setup:
 
 Start by downloading this [file](https://github.com/KINGTUT10101/SceneMan/blob/main/sceneMan.lua) and requiring it inside your main program file (usually main.lua). Then add custom event triggers to each area you'd like to use within your scenes. I've included some common events below, but you can trigger events anywhere within your program.
 
@@ -42,7 +42,7 @@ function love.keypressed (key)
 end
 ```
 
-### Defining scenes:
+## Defining scenes:
 
 Before we can run our game, we must define the behavior for each of our scenes. Start by creating a new file for each scene (the [blank scene file](https://github.com/KINGTUT10101/SceneMan/blob/main/blankScene.lua) may be helpful to you). After that, you should add all the event callbacks that your scene should support. Several callbacks are sent by Scene Man (load, delete, whenAdded, and whenRemoved), while others are custom callbacks sent by your program (update, draw, and key).
 
@@ -151,7 +151,7 @@ end
 return thisScene
 ```
 
-### Result:
+## Result:
 
 This will produce a small “game” with a rectangle that will constantly change its size and a simple GUI.
 
