@@ -157,6 +157,6 @@ This will produce a small “game” with a rectangle that will constantly chang
 
 ![image](https://github.com/KINGTUT10101/SceneMan/assets/45105509/3473c049-43e7-4417-9d78-d01d4ba29256)
 
-When we push the R key, the topmost scene (in this case, menuScene.lua) is removed from the stack. We know this works because the GUi has stopped rendering.
+When we push the R key, the topmost scene (in this case, menuScene.lua) is removed from the stack. We know this works because the GUI has stopped rendering.
 
 ![image](https://github.com/KINGTUT10101/SceneMan/assets/45105509/abbfae10-44c7-48d6-80ba-63a3c486a2c1)
