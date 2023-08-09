@@ -4,7 +4,11 @@ _Note: These examples use the_ [_LOVE2D framework_](https://love2d.org/)_, but t
 
 Start by downloading this [file](https://github.com/KINGTUT10101/SceneMan/blob/main/sceneMan.lua) and requiring it inside your main program file (usually main.lua). Then add custom event triggers to each area you'd like to use within your scenes. I've included some common events below, but you can trigger events anywhere within your program.
 
-```lua
+You will also need to load and register your scenes with Scene Man. You can also pass values into the load method, which will be passed into each scene that you register.
+
+Finally, you must push or insert a scene onto the stack to get everything started. In this example, I've pushed two scenes onto the stack, which we will define in just a moment.
+
+```plaintext
 --- main.lua
 
 local sceneMan = require ("sceneMan")
@@ -12,10 +16,10 @@ local sceneMan = require ("sceneMan")
 function love.load ()
     local initialRectW = 300 -- Initial size of the gameplay rectangle
 
-	sceneMan:newScene ("game", require ("gameScene"), initialRectW) -- Here we pass the initial rectangle width into the scene
-	sceneMan:newScene ("menu", require ("menuScene")) -- This scene doesn't need any extra values, so we don't pass anything
-	
-	
+    sceneMan:newScene ("game", require ("gameScene"), initialRectW) -- Here we pass the initial rectangle width into the scene
+    sceneMan:newScene ("menu", require ("menuScene")) -- This scene doesn't need any extra values, so we don't pass anything
+    
+    
 -- This is where the fun begins!
     sceneMan:push ("game")
     sceneMan:push ("menu")
@@ -23,8 +27,8 @@ end
 
 
 function love.update (dt)
-	-- We pass dt from love.update into each scene
-	sceneMan:event ("update", dt)
+    -- We pass dt from love.update into each scene
+    sceneMan:event ("update", dt)
 end
 
 
@@ -37,8 +41,8 @@ end
 
 
 function love.keypressed (key)
-	-- The event name can also be anything we want, so long as we use the same name inside the scenes we define
-	sceneMan:event ("key", key)
+    -- The event name can also be anything we want, so long as we use the same name inside the scenes we define
+    sceneMan:event ("key", key)
 end
 ```
 
@@ -46,13 +50,9 @@ end
 
 Before we can run our game, we must define the behavior for each of our scenes. Start by creating a new file for each scene (the [blank scene file](https://github.com/KINGTUT10101/SceneMan/blob/main/blankScene.lua) may be helpful to you). After that, you should add all the event callbacks that your scene should support. Several callbacks are sent by Scene Man (load, delete, whenAdded, and whenRemoved), while others are custom callbacks sent by your program (update, draw, and key).
 
-You will also need to load and register your scenes with Scene Man. You can also pass values into the load method, which will be passed into each scene that you register.
-
-Finally, you must push or insert a scene onto the stack to get everything started. In this example, I've pushed two scenes onto the stack, which we will define in just a moment.
-
 Let's define a scene that will contain our gameplay logic. This example will draw a rectangle on the screen and print to the console when you push a key.
 
-```lua
+```plaintext
 --- gameScene.lua
 
 -- Contains the scene, its callback functions, and its attribtue
@@ -91,7 +91,7 @@ function thisScene:draw (rng)
 end
 
 function thisScene:key (key)
-	print ("Hey! This key was just pressed: " .. key)
+    print ("Hey! This key was just pressed: " .. key)
 end
 
 return thisScene
@@ -99,7 +99,7 @@ return thisScene
 
 Let's also define a scene that will contain some GUI stuff. This example will simply print some data to the screen and pop itself off the scene stack when you push the “r” key.
 
-```lua
+```plaintext
 --- menuScene.lua
 
 -- Contains the scene, its callback functions, and its attribtue
@@ -141,7 +141,7 @@ function thisScene:draw (rng)
 end
 
 function thisScene:key (key)
-	-- Pops a scene from the stack when R is pressed
+    -- Pops a scene from the stack when R is pressed
     if key == "r" then
         print ("I'm getting removed from the stack now...")
         sceneMan:pop ()
