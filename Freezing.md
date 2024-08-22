@@ -96,11 +96,7 @@ function thisScene:draw (rng)
 end
 ```
 
-Now you'll probably be looking at a nasty error like this one:
-
-![](https://33333.cdn.cke-cs.com/kSW7V9NHUXugvhoQeFaf/images/c8c9d19be482ae4ca896c3844cd6811e3cac70f8634611fe.png)
-
-Why is that? Well, when we pushed the menu scene onto the stack inside the update callback (within the game scene), the menu scene didn't get a chance to execute its update callback function. This means that the test value was never initialized, and it was nil when we tried to add to it within the draw callback function.
+Now you'll probably be looking at a nasty error, right? Why is that? Well, when we pushed the menu scene onto the stack inside the update callback (within the game scene), the menu scene didn't get a chance to execute its update callback function. This means that the test value was never initialized, and it was nil when we tried to add to it within the draw callback function.
 
 Thankfully, this is an easy fix! If we freeze the stack before the update event and unfreeze it after the draw event, the stack changes will only apply after the drawing event is finished. This ensures that the menu scene isn't actually added onto the stack until the next update trigger is called. Just modify your code like what's shown below:
 
